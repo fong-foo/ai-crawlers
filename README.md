@@ -12,6 +12,33 @@ AI 搜索引擎（ChatGPT、Gemini、Claude、Perplexity 等）使用专用爬�
 
 ---
 
+## 快速检查
+
+一行命令检查你的网站：
+
+```bash
+curl -sL https://raw.githubusercontent.com/fong-foo/ai-crawlers/main/check.sh | zsh -s https://你的域名.com
+```
+
+输出示例：
+```
+🔍 检查: https://example.com/robots.txt
+
+AI 搜索爬虫:
+✅ GPTBot (OpenAI)
+❌ ClaudeBot (Anthropic) — 被屏蔽
+✅ PerplexityBot (Perplexity)
+
+结果: 13 放行 / 1 屏蔽 / 14 总计
+```
+
+也支持 JSON 输出（方便接入 CI/CD）：
+```bash
+curl -sL https://raw.githubusercontent.com/fong-foo/ai-crawlers/main/check.sh | zsh -s https://你的域名.com --json
+```
+
+---
+
 ## 完整 AI 爬虫列表
 
 | 爬虫 User-Agent | 所属引擎 | 用途 |
@@ -31,7 +58,7 @@ AI 搜索引擎（ChatGPT、Gemini、Claude、Perplexity 等）使用专用爬�
 | `cohere-ai` | Cohere | LLM 训练数据收集 |
 | `Bytespider` | ByteDance（豆包） | LLM 训练数据收集 |
 
-### 也别忘记传统搜索引擎
+### 传统搜索引擎
 
 | 爬虫 User-Agent | 搜索引擎 |
 |---|---|
@@ -43,55 +70,15 @@ AI 搜索引擎（ChatGPT、Gemini、Claude、Perplexity 等）使用专用爬�
 
 ## robots.txt 一键模板
 
-把以下内容加到网站根目录的 `robots.txt`：
-
-```txt
-# ===== AI 搜索爬虫（必须放行）=====
-User-agent: GPTBot
-Allow: /
-User-agent: ChatGPT-User
-Allow: /
-User-agent: oai-searchbot
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: Claude-Web
-Allow: /
-User-agent: anthropic-ai
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: Perplexity-Chat
-Allow: /
-User-agent: Google-Extended
-Allow: /
-User-agent: CCBot
-Allow: /
-User-agent: meta-externalagent
-Allow: /
-User-agent: meta-externalfetcher
-Allow: /
-User-agent: cohere-ai
-Allow: /
-User-agent: Bytespider
-Allow: /
-
-# ===== 传统搜索引擎 =====
-User-agent: Googlebot
-Allow: /
-User-agent: Bingbot
-Allow: /
-User-agent: DuckDuckBot
-Allow: /
-```
-
-### 验证
+直接下载使用：
 
 ```bash
-curl https://你的域名.com/robots.txt
+wget https://raw.githubusercontent.com/fong-foo/ai-crawlers/main/robots.txt
+# 或用 curl
+curl -O https://raw.githubusercontent.com/fong-foo/ai-crawlers/main/robots.txt
 ```
 
-确认以上爬虫都出现在 `Allow` 列表中。
+修改 `Sitemap` 行中的域名为你自己的域名，然后放到网站根目录。
 
 ---
 
@@ -105,7 +92,9 @@ curl https://你的域名.com/robots.txt
 
 ## 贡献
 
-发现新的 AI 爬虫？请提 Issue 或 PR。
+发现新的 AI 爬虫？请提 Issue 或 PR。更新只需两步：
+1. 在 README 表格中添加爬虫
+2. 在 `robots.txt` 和 `check.sh` 中同步
 
 ## 许可
 
